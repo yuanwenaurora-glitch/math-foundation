@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics mind map</title>
+<meta name="claude:search" content="A minimal mind map of the maths behind physics. One central node, Mathematics, links to five subjects. Click a subject to open its topics, click a topic to open its key theorems, and click again to close.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Cormorant+Garamond:wght@600&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#101418);--ink:light-dark(#16191d,#e9ecef);--mute:light-dark(#5b626b,#a7b0ba);
+--line:light-dark(#c9ced4,#3a4550);--card:light-dark(#ffffff,#182028)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font-family:Literata,Georgia,serif}
+#stage{position:fixed;inset:0;cursor:grab;touch-action:none}
+#stage.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#edges path{fill:none;stroke-width:2;stroke-linecap:round;opacity:.75}
+.node{position:absolute;left:0;top:0;border-radius:10px;user-select:none;-webkit-user-select:none;
+  transition:opacity .3s ease;white-space:normal;line-height:1.3}
+.node.hide{opacity:0;pointer-events:none}
+.root{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;padding:14px 28px;
+  background:var(--ink);color:var(--bg);border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+.subj{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:18px;padding:11px 18px;
+  background:var(--c);color:#fff;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px #0002}
+.topic{font-size:15px;padding:8px 13px;width:max-content;max-width:250px;background:var(--card);
+  border:1.5px solid var(--c);cursor:pointer;box-shadow:0 1px 4px #0001}
+.thm{font-size:13.5px;padding:5px 10px;width:max-content;max-width:290px;background:var(--card);
+  border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px}
+.thm b{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:11.5px;color:var(--c);margin-right:5px;white-space:nowrap}
+.thm.link{cursor:pointer}.thm.link:hover{border-color:var(--c);box-shadow:0 2px 8px #0002}
+.thm.link:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.subj:hover,.topic:hover{filter:brightness(1.08);box-shadow:0 3px 12px #0003}
+.subj:focus-visible,.topic:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.cnt{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:11px;margin-left:8px;padding:1px 7px;border-radius:99px;
+  background:#ffffff33;vertical-align:2px}
+.topic .cnt{background:var(--c);color:#fff;opacity:.85}
+.open>.cnt{opacity:.45}
+#bar{position:fixed;right:14px;bottom:14px;display:flex;gap:6px;z-index:2}
+#bar button{font:600 13px Archivo,system-ui,sans-serif;padding:7px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer}
+#bar button:hover{border-color:var(--mute)}
+#hint{position:fixed;left:16px;bottom:16px;font:500 13px Archivo,system-ui,sans-serif;color:var(--mute);z-index:2}
+@media (prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Mind map of mathematics for physics">
+  <div id="world"><svg id="edges" width="1" height="1"></svg></div>
+</div>
+<div id="hint">Click a subject to open its topics · click a topic for its key theorems · drag to move · scroll to zoom</div>
+<div id="bar"><button id="fit" type="button">Fit</button><button id="collapse" type="button">Collapse all</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script id="data" type="application/json">{"title": "Mathematics", "subjects": [{"name": "Calculus", "topics": [{"title": "Limits of sequences", "id": "calculus--limits-of-sequences", "thms": [["Theorem 1.1", "limits are unique; convergent ⇒ bounded", "calculus--t1-1"], ["Theorem 1.2", "monotone convergence", "calculus--t1-2"], ["Theorem 1.3", "squeeze", "calculus--t1-3"], ["Theorem 1.4", "Limit law (product)", "calculus--t1-4"], ["Theorem 1.5", "Bolzano–Weierstrass", "calculus--t1-5"], ["Theorem 1.6", "Cauchy criterion", "calculus--t1-6"], ["Theorem 1.7", "Fixed points of recurrences", "calculus--t1-7"]]}, {"title": "Convergence of series", "id": "calculus--convergence-of-series", "thms": [["Theorem 2.1", "Term test (necessary condition)", "calculus--t2-1"], ["Theorem 2.2", "absolute convergence implies convergence", "calculus--t2-2"], ["Theorem 2.3", "Leibniz criterion", "calculus--t2-3"], ["Theorem 2.4", "p-series", "calculus--t2-4"], ["Theorem 2.5", "power series", "calculus--t2-5"], ["Theorem 2.6", "Ratio test", "calculus--t2-6"]]}, {"title": "Limits of functions and continuity", "id": "calculus--limits-of-functions-and-continuity", "thms": [["Theorem 3.1", "Sequential criterion (Heine)", "calculus--t3-1"], ["Theorem 3.2", "Squeeze theorem for functions", "calculus--t3-2"], ["Theorem 3.3", "Continuity is local: positivity persists", "calculus--t3-3"], ["Theorem 3.4", "Composition", "calculus--t3-4"]]}, {"title": "Derivatives", "id": "calculus--derivatives", "thms": [["Theorem 4.1", "Differentiable ⇒ continuous", "calculus--t4-1"], ["Theorem 4.2", "inverse function derivative", "calculus--t4-2"], ["Theorem 4.3", "Generalised Leibniz rule", "calculus--t4-3"]]}, {"title": "Applications of derivatives: extrema, mean value theorems, Taylor", "id": "calculus--applications-of-derivatives-extrema-mean-value-t", "thms": [["Theorem 5.1", "Fermat", "calculus--t5-1"], ["Theorem 5.2", "extreme value", "calculus--t5-2"], ["Theorem 5.3", "Rolle", "calculus--t5-3"], ["Theorem 5.4", "Lagrange MVT", "calculus--t5-4"], ["Theorem 5.5", "Cauchy MVT", "calculus--t5-5"], ["Theorem 5.6", "l’Hôpital, 0/0 case", "calculus--t5-6"], ["Theorem 5.7", "second derivative test", "calculus--t5-7"], ["Theorem 5.8", "Taylor with Lagrange remainder", "calculus--t5-8"]]}, {"title": "Definite, indefinite and improper integrals", "id": "calculus--definite-indefinite-and-improper-integrals", "thms": [["Theorem 6.1", "FTC I", "calculus--t6-1"], ["Theorem 6.2", "Antiderivatives differ by a constant", "calculus--t6-2"], ["Theorem 6.3", "Newton–Leibniz, FTC II", "calculus--t6-3"], ["Theorem 6.4", "Comparison test for improper integrals", "calculus--t6-4"], ["Theorem 6.5", "Principal value vs improper integral", "calculus--t6-5"]]}, {"title": "Integration techniques", "id": "calculus--integration-techniques", "thms": [["Theorem 7.1", "Substitution", "calculus--t7-1"], ["Theorem 7.2", "Integration by parts", "calculus--t7-2"], ["Theorem 7.3", "Reduction formula (Wallis)", "calculus--t7-3"], ["Theorem 7.4", "King’s rule (reflection)", "calculus--t7-4"], ["Theorem 7.5", "Partial fractions (structure)", "calculus--t7-5"], ["Theorem 7.6", "Differentiation under the integral (Feynman’s trick)", "calculus--t7-6"]]}, {"title": "Partial derivatives", "id": "calculus--partial-derivatives", "thms": [["Theorem 8.1", "Clairaut–Schwarz", "calculus--t8-1"], ["Theorem 8.2", "exactness test", "calculus--t8-2"], ["Theorem 8.3", "Cyclic relation", "calculus--t8-3"], ["Theorem 8.4", "second derivative test, 2D", "calculus--t8-4"], ["Theorem 8.5", "Lagrange multipliers", "calculus--t8-5"], ["Theorem 8.6", "Polar Laplacian", "calculus--t8-6"]]}, {"title": "Multi-dimensional integrals", "id": "calculus--multi-dimensional-integrals", "thms": [["Theorem 9.1", "Fubini, continuous case", "calculus--t9-1"], ["Theorem 9.2", "Why \\(|J|\\) is the area factor", "calculus--t9-2"], ["Theorem 9.3", "Polar and spherical Jacobians", "calculus--t9-3"], ["Theorem 9.4", "Gaussian integral", "calculus--t9-4"]]}]}, {"name": "Complex Analysis", "topics": [{"title": "Complex numbers and elementary functions", "id": "complex--complex-numbers-and-elementary-functions", "thms": [["Theorem 1.1", "triangle inequality", "complex--t1-1"], ["Theorem 1.2", "Corollary (reverse triangle inequality)", "complex--t1-2"], ["Theorem 1.3", "no zero divisors", "complex--t1-3"], ["Theorem 1.4", "\\(m\\)-th roots", "complex--t1-4"], ["Theorem 1.5", "Definition / result (complex log and powers)", "complex--t1-5"], ["Theorem 1.6", "Identities", "complex--t1-6"]]}, {"title": "Complex differentiation and analytic functions", "id": "complex--complex-differentiation-and-analytic-functions", "thms": [["Theorem 2.1", "Cauchy–Riemann", "complex--t2-1"], ["Theorem 2.2", "Liouville", "complex--t2-2"], ["Theorem 2.3", "Fundamental Theorem of Algebra", "complex--t2-3"], ["Theorem 2.4", "Identity theorem", "complex--t2-4"]]}]}, {"name": "Linear Algebra", "topics": [{"title": "Matrices as linear maps", "id": "linalg--matrices-as-linear-maps", "thms": [["Theorem 1.1", "every linear map is a matrix", "linalg--t1-1"], ["Theorem 1.2", "associativity and distributivity", "linalg--t1-2"], ["Theorem 1.3", "binomial theorem needs commuting matrices", "linalg--t1-3"]]}, {"title": "Transpose, adjoint and special matrices", "id": "linalg--transpose-adjoint-and-special-matrices", "thms": [["Theorem 2.1", "order reversal", "linalg--t2-1"], ["Theorem 2.2", "the inverse is unique", "linalg--t2-2"], ["Theorem 2.3", "symmetric/antisymmetric and Hermitian/anti-Hermitian splits", "linalg--t2-3"], ["Theorem 2.4", "unitary matrices preserve inner products", "linalg--t2-4"], ["Theorem 2.5", "trace", "linalg--t2-5"], ["Theorem 2.6", "Kronecker product", "linalg--t2-6"]]}, {"title": "Determinants", "id": "linalg--determinants", "thms": [["Theorem 3.1", "transpose", "linalg--t3-1"], ["Theorem 3.2", "antisymmetry, alternation, row addition", "linalg--t3-2"], ["Theorem 3.3", "uniqueness of the determinant", "linalg--t3-3"], ["Theorem 3.4", "multiplicativity", "linalg--t3-4"], ["Theorem 3.5", "Laplace expansion and cofactor orthogonality", "linalg--t3-5"], ["Theorem 3.6", "adjugate and the inverse", "linalg--t3-6"], ["Theorem 3.7", "determinant and linear dependence", "linalg--t3-7"]]}, {"title": "Vector spaces, bases and change of basis", "id": "linalg--vector-spaces-bases-and-change-of-basis", "thms": [["Theorem 4.1", "too many vectors are dependent", "linalg--t4-1"], ["Theorem 4.2", "square criterion", "linalg--t4-2"], ["Theorem 4.3", "rank–nullity", "linalg--t4-3"], ["Theorem 4.4", "change of basis", "linalg--t4-4"]]}, {"title": "Inner products and Hilbert space", "id": "linalg--inner-products-and-hilbert-space", "thms": [["Theorem 5.1", "Cauchy–Schwarz", "linalg--t5-1"], ["Theorem 5.2", "triangle inequality", "linalg--t5-2"], ["Theorem 5.3", "orthogonal vectors are independent; orthonormal expansion", "linalg--t5-3"], ["Theorem 5.4", "Gram–Schmidt", "linalg--t5-4"]]}, {"title": "Eigenvalues and the spectral theorem", "id": "linalg--eigenvalues-and-the-spectral-theorem", "thms": [["Theorem 6.1", "distinct eigenvalues give independent eigenvectors", "linalg--t6-1"], ["Theorem 6.2", "Hermitian: real eigenvalues, orthogonal eigenvectors", "linalg--t6-2"], ["Theorem 6.3", "spectral theorem for Hermitian matrices", "linalg--t6-3"]]}]}, {"name": "Vector Analysis", "topics": [{"title": "Vectors, index notation and tensors", "id": "vector--vectors-index-notation-and-tensors", "thms": [["Theorem 1.1", "rotations preserve dot products", "vector--t1-1"], ["Theorem 1.2", "\\(\\varepsilon\\)–\\(\\delta\\) identity", "vector--t1-2"], ["Theorem 1.3", "BAC–CAB and Lagrange’s identity", "vector--t1-3"], ["Theorem 1.4", "scalar triple product", "vector--t1-4"], ["Theorem 1.5", "derivatives of vectors", "vector--t1-5"]]}, {"title": "Curvilinear coordinates", "id": "vector--curvilinear-coordinates", "thms": [["Theorem 2.1", "polar basis derivatives and acceleration", "vector--t2-1"], ["Theorem 2.2", "gradient, divergence, curl, Laplacian in orthogonal coordinates", "vector--t2-2"]]}, {"title": "Gradient, divergence and curl", "id": "vector--gradient-divergence-and-curl", "thms": [["Theorem 3.1", "curl of a gradient, divergence of a curl", "vector--t3-1"], ["Theorem 3.2", "product rules", "vector--t3-2"], ["Theorem 3.3", "double curl", "vector--t3-3"], ["Theorem 3.4", "the fields of \\(r^n\\) and the point source", "vector--t3-4"]]}, {"title": "Line, surface and volume integrals", "id": "vector--line-surface-and-volume-integrals", "thms": [["Theorem 4.1", "fundamental theorem for gradients", "vector--t4-1"], ["Theorem 4.2", "conservative fields", "vector--t4-2"]]}, {"title": "The integral theorems: Gauss, Stokes, Green, Helmholtz", "id": "vector--the-integral-theorems-gauss-stokes-green-helmhol", "thms": [["Theorem 5.1", "Green", "vector--t5-1"], ["Theorem 5.2", "Stokes", "vector--t5-2"], ["Theorem 5.3", "Gauss / divergence theorem", "vector--t5-3"], ["Theorem 5.4", "Helmholtz decomposition", "vector--t5-4"]]}]}, {"name": "Ordinary Differential Equations", "topics": [{"title": "What an ODE is, and when it has a solution", "id": "odes--what-an-ode-is-and-when-it-has-a-solution", "thms": [["Theorem 1.1", "existence and uniqueness, first order (Picard–Lindelöf)", "odes--t1-1"], ["Theorem 1.2", "existence and uniqueness, linear equations", "odes--t1-2"]]}, {"title": "First-order equations", "id": "odes--first-order-equations", "thms": [["Theorem 2.1", "linear first-order equation", "odes--t2-1"], ["Theorem 2.2", "exact equations", "odes--t2-2"], ["Theorem 2.3", "substitutions", "odes--t2-3"]]}, {"title": "Linear equations: structure, Wronskian and Abel", "id": "odes--linear-equations-structure-wronskian-and-abel", "thms": [["Theorem 3.1", "superposition and the structure of solutions", "odes--t3-1"], ["Theorem 3.2", "dimension of the solution space", "odes--t3-2"], ["Theorem 3.3", "Wronskian test", "odes--t3-3"], ["Theorem 3.4", "Abel’s identity", "odes--t3-4"]]}, {"title": "Constant coefficients, oscillators and Euler equations", "id": "odes--constant-coefficients-oscillators-and-euler-equa", "thms": [["Theorem 4.1", "repeated roots", "odes--t4-1"], ["Theorem 4.2", "real solutions from complex roots", "odes--t4-2"]]}, {"title": "Inhomogeneous equations: particular solutions and Green’s functions", "id": "odes--inhomogeneous-equations-particular-solutions-and", "thms": [["Theorem 5.1", "variation of parameters", "odes--t5-1"], ["Theorem 5.2", "causal Green’s function", "odes--t5-2"], ["Theorem 5.3", "reduction of order", "odes--t5-3"]]}, {"title": "Sturm–Liouville problems and the Schrödinger equation", "id": "odes--sturm-liouville-problems-and-the-schr-odinger-eq", "thms": [["Theorem 6.1", "Green’s identity: \\(L\\) is self-adjoint", "odes--t6-1"], ["Theorem 6.2", "real eigenvalues, orthogonal eigenfunctions, simple spectrum", "odes--t6-2"]]}]}], "macros": {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\F": "\\mathbb{F}", "\\dd": "\\mathrm{d}", "\\vect": "\\mathbf{#1}", "\\uvec": "\\hat{\\mathbf{#1}}", "\\bra": "\\langle #1|", "\\ket": "|#1\\rangle", "\\braket": "\\langle #1|#2\\rangle", "\\tr": "\\operatorname{tr}", "\\adj": "\\operatorname{adj}", "\\rank": "\\operatorname{rank}", "\\sgn": "\\operatorname{sgn}", "\\spn": "\\operatorname{span}", "\\Res": "\\operatorname{Res}", "\\Log": "\\operatorname{Log}", "\\Arg": "\\operatorname{Arg}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}"}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById("data").textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const opts={delimiters:[{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false,macros:D.macros};
+const COLORS=["#c0392b","#1f6f8b","#2e7d4f","#7b4bb5","#b5651d","#2c5aa0","#a0306e"];
+const world=document.getElementById("world"),svg=document.getElementById("edges"),stage=document.getElementById("stage");
+const NS="http://www.w3.org/2000/svg";
+
+// ---- tree
+const root={id:"root",kind:"root",html:esc(D.title),kids:[],open:true,depth:0};
+D.subjects.forEach((s,i)=>{
+  const c=COLORS[i%COLORS.length];
+  const sn={id:"s"+i,kind:"subj",html:esc(s.name),c,kids:[],open:false,depth:1,parent:root,side:i%2?-1:1};
+  root.kids.push(sn);
+  s.topics.forEach((t,j)=>{
+    const tn={id:sn.id+"t"+j,kind:"topic",html:esc(t.title),c,kids:[],open:false,depth:2,parent:sn,side:sn.side};
+    sn.kids.push(tn);
+    t.thms.forEach((h,k)=>tn.kids.push({id:tn.id+"h"+k,kind:"thm",html:`<b>${esc(h[0])}</b>${esc(h[1])}`,c,kids:[],depth:3,parent:tn,side:sn.side,href:h[2]}));
+  });
+});
+// balance sides by number of topics (largest subjects alternate)
+{let l=0,r=0;[...root.kids].sort((a,b)=>b.kids.length-a.kids.length).forEach(s=>{
+  if(r<=l){s.side=1;r+=s.kids.length+2}else{s.side=-1;l+=s.kids.length+2}
+  (function set(n){n.side=s.side;n.kids.forEach(set)})(s);});}
+const all=[];(function walk(n){all.push(n);n.kids.forEach(walk)})(root);
+
+// inside the main study site: theorem nodes open the full theorem there
+let host=null;try{if(parent!==window&&parent.document.getElementById("home"))host=parent}catch(e){}
+if(host)document.getElementById("hint").textContent="Click a subject to open its topics · click a topic for its key theorems · click a theorem to read its proof · drag to move · ctrl + scroll to zoom";
+// ---- DOM
+for(const n of all){
+  const el=document.createElement("div");
+  el.className="node "+n.kind+(n.depth>1?" hide":"");
+  el.style.setProperty("--c",n.c||"#333");
+  let cnt="";
+  if(n.kind==="subj")cnt=`<span class="cnt">${n.kids.length}</span>`;
+  if(n.kind==="topic"&&n.kids.length)cnt=`<span class="cnt">${n.kids.length}</span>`;
+  el.innerHTML=n.html+cnt;
+  if(n.kind==="subj"||(n.kind==="topic"&&n.kids.length)){
+    el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-expanded","false");
+    el.addEventListener("click",e=>{if(moved)return;toggle(n)});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(n)}});
+  }
+  if(n.href&&host){el.classList.add("link");el.tabIndex=0;el.setAttribute("role","link");el.title="Open the full statement and proof";
+    const go_=()=>{if(!moved)host.location.hash=n.href};
+    el.addEventListener("click",go_);el.addEventListener("keydown",e=>{if(e.key==="Enter")go_()});}
+  world.appendChild(el);n.el=el;n.x=0;n.y=0;
+  if(n.depth>0){n.path=document.createElementNS(NS,"path");n.path.setAttribute("stroke",n.c);svg.appendChild(n.path)}
+}
+if(window.renderMathInElement)renderMathInElement(world,opts);
+const measure=()=>{for(const n of all){n.w=n.el.offsetWidth;n.h=n.el.offsetHeight}};
+
+// ---- layout: two-sided tree, children stacked vertically, columns by depth
+const GAPX=[0,70,60,50],GAPY=[0,22,12,7];
+const vis=n=>n.depth===0||(n.parent.open&&vis(n.parent));
+function span(n){ // vertical space of n's visible subtree
+  const k=n.open?n.kids:[];
+  if(!k.length)return n.h;
+  const s=k.reduce((a,c)=>a+span(c),0)+GAPY[n.depth+1]*(k.length-1);
+  return Math.max(n.h,s);
+}
+function place(n,x,ycen){ // x = inner edge of node (towards root)
+  n.tx=n.side>0?x:x-n.w; n.ty=ycen-n.h/2;
+  if(!n.open)return;
+  const k=n.kids,g=GAPY[n.depth+1];
+  let tot=k.reduce((a,c)=>a+span(c),0)+g*(k.length-1),y=ycen-tot/2;
+  const cx=n.side>0?x+n.w+GAPX[n.depth+1]:x-n.w-GAPX[n.depth+1];
+  for(const c of k){const s=span(c);place(c,cx,y+s/2);y+=s+g}
+}
+function layout(){
+  root.tx=-root.w/2;root.ty=-root.h/2;
+  for(const side of [1,-1]){
+    const k=root.kids.filter(s=>s.side===side),g=GAPY[1]*2;
+    let tot=k.reduce((a,c)=>a+span(c),0)+g*(k.length-1),y=-tot/2;
+    const x=side>0?root.w/2+GAPX[1]:-root.w/2-GAPX[1];
+    for(const c of k){const s=span(c);place(c,x,y+s/2);y+=s+g}
+  }
+  for(const n of all)if(!vis(n)){const p=n.parent;n.tx=p.tx+(n.side>0?p.w-n.w:0);n.ty=p.ty+p.h/2-n.h/2}
+}
+function edge(n){
+  const p=n.parent,s=n.side;
+  const x1=p.depth===0?p.x+p.w/2+s*p.w/2*0.8:(s>0?p.x+p.w:p.x), y1=p.y+p.h/2;
+  const x2=s>0?n.x:n.x+n.w, y2=n.y+n.h/2, m=(x2-x1)*0.5;
+  n.path.setAttribute("d",`M${x1},${y1} C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`);
+  n.path.style.opacity=vis(n)?"":"0";
+}
+function draw(){
+  for(const n of all){n.el.style.transform=`translate(${n.x}px,${n.y}px)`;if(n.path)edge(n)}
+}
+
+// ---- camera
+let cam={x:0,y:0,k:1},anim=null;
+const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`};
+function fitTarget(focus){
+  const ns=all.filter(vis);
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const n of ns){x0=Math.min(x0,n.tx);y0=Math.min(y0,n.ty);x1=Math.max(x1,n.tx+n.w);y1=Math.max(y1,n.ty+n.h)}
+  const W=innerWidth,H=innerHeight-50,pad=40;
+  let k=Math.min(1.15,(W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+  if(k<0.6&&focus){ // too big to fit legibly: frame the opened branch instead
+    const f=[focus,...(focus.open?focus.kids:[]),focus.parent].filter(Boolean);
+    x0=Math.min(...f.map(n=>n.tx));x1=Math.max(...f.map(n=>n.tx+n.w));
+    y0=Math.min(...f.map(n=>n.ty));y1=Math.max(...f.map(n=>n.ty+n.h));
+    k=Math.max(0.6,Math.min(1,(W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)));
+  }
+  k=Math.max(k,0.25);
+  return {k,x:W/2-k*(x0+x1)/2,y:(H+10)/2-k*(y0+y1)/2};
+}
+function go(focus,fit=true){
+  layout();
+  const from=all.map(n=>[n.x,n.y]),c0={...cam},c1=fit?fitTarget(focus):cam;
+  for(const n of all)n.el.classList.toggle("hide",!vis(n));
+  const t0=performance.now(),D_=matchMedia("(prefers-reduced-motion: reduce)").matches?1:420;
+  cancelAnimationFrame(anim);
+  const step=t=>{
+    let u=Math.min(1,(t-t0)/D_);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    all.forEach((n,i)=>{n.x=from[i][0]+(n.tx-from[i][0])*u;n.y=from[i][1]+(n.ty-from[i][1])*u});
+    cam={x:c0.x+(c1.x-c0.x)*u,y:c0.y+(c1.y-c0.y)*u,k:c0.k+(c1.k-c0.k)*u};
+    draw();applyCam();
+    if(u<1)anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
+function toggle(n){
+  n.open=!n.open;
+  if(!n.open)(function shut(m){m.kids.forEach(c=>{c.open=false;shut(c)})})(n);
+  for(const m of all)if(m.el.hasAttribute("aria-expanded")){m.el.setAttribute("aria-expanded",m.open);m.el.classList.toggle("open",m.open)}
+  go(n);
+}
+
+// ---- pan and zoom
+let drag=null,moved=false;
+stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};moved=false});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!moved&&Math.hypot(dx,dy)>4){moved=true;stage.classList.add("drag");cancelAnimationFrame(anim)}
+  if(moved){cam.x=drag.cx+dx;cam.y=drag.cy+dy;applyCam()}});
+addEventListener("pointerup",()=>{drag=null;stage.classList.remove("drag");setTimeout(()=>moved=false,0)});
+stage.addEventListener("wheel",e=>{if(host&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();cancelAnimationFrame(anim);
+  const k=Math.min(2.5,Math.max(0.2,cam.k*Math.exp(-e.deltaY*0.0015)));
+  cam.x=e.clientX-(e.clientX-cam.x)*k/cam.k;cam.y=e.clientY-(e.clientY-cam.y)*k/cam.k;cam.k=k;applyCam()},{passive:false});
+document.getElementById("fit").onclick=()=>go(null);
+document.getElementById("collapse").onclick=()=>{for(const n of all)if(n.depth>0){n.open=false;if(n.el.hasAttribute("aria-expanded")){n.el.setAttribute("aria-expanded","false");n.el.classList.remove("open")}}go(null)};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>go(null),150)});
+
+const start=()=>{measure();layout();for(const n of all){n.x=n.tx;n.y=n.ty}cam=fitTarget(null);draw();applyCam()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(start);
+}
+</script>
+</body>
+</html>
